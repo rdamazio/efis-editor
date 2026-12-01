@@ -79,6 +79,7 @@ module.exports = defineConfig(
       '@typescript-eslint/no-deprecated': ['error', { allow: ['NoopAnimationsModule', 'provideAnimationsAsync'] }],
       '@typescript-eslint/no-extraneous-class': 'off',
       '@typescript-eslint/no-invalid-void-type': 'off',
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
       '@typescript-eslint/naming-convention': [
         'error',
         {

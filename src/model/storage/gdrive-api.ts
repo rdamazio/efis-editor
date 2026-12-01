@@ -1,6 +1,6 @@
 /// <reference types="@types/gapi.client.drive-v3" />
 /// <reference types="@types/google.accounts"/>
-import { afterNextRender, inject, Injector, Service } from '@angular/core';
+import { afterNextRender, DOCUMENT, inject, Injector, Service } from '@angular/core';
 import { ENVIRONMENT } from '../../environments/environment';
 import { MultipartEncoder } from './multipart';
 
@@ -13,6 +13,7 @@ export class GoogleDriveApi {
   private static readonly API_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
 
   private readonly _injector = inject(Injector);
+  private readonly _document = inject(DOCUMENT);
   private _loaded = false;
   private readonly _loadedScripts: string[] = [];
 
@@ -63,17 +64,17 @@ export class GoogleDriveApi {
     if (this._loadedScripts.includes(src)) return;
 
     return new Promise<void>((resolve, reject) => {
-      const s = document.createElement('script');
+      const s = this._document.createElement('script');
       s.onload = () => {
         this._loadedScripts.push(src);
         resolve();
       };
       s.onerror = (event: Event | string) => {
-        document.head.removeChild(s);
+        this._document.head.removeChild(s);
         reject(new Error(`Failed to load script "${src}"`, { cause: event }));
       };
       s.src = src;
-      document.head.appendChild(s);
+      this._document.head.appendChild(s);
     });
   }
 

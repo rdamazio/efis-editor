@@ -1,5 +1,14 @@
 import { CdkDragHandle } from '@angular/cdk/drag-drop';
-import { ChangeDetectionStrategy, Component, ElementRef, model, output, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  ElementRef,
+  inject,
+  model,
+  output,
+  viewChild,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -22,6 +31,7 @@ import { EditableLabelComponent } from '../../../shared/editable-label/editable-
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ChecklistItemComponent {
+  private readonly _document = inject(DOCUMENT);
   readonly item = model.required<ChecklistItem>();
   readonly itemDeleted = output<boolean>();
   readonly itemFocused = output<boolean>();
@@ -41,7 +51,7 @@ export class ChecklistItemComponent {
       return;
     }
 
-    this._shouldRestoreFocus = document.activeElement === this.containerRef().nativeElement;
+    this._shouldRestoreFocus = this._document.activeElement === this.containerRef().nativeElement;
     this.promptInput().edit();
     if (this.item().type === ChecklistItem_Type.ITEM_CHALLENGE_RESPONSE) {
       this.expectationInput().edit();
