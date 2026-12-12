@@ -76,7 +76,7 @@
     "@protobuf-ts/plugin": "^2.11.1",
     "@testing-library/angular": "^19.6.0",
     "@testing-library/jest-dom": "^8.0.0",
-    "@testing-library/user-event": "^14.6.13",
+    "@testing-library/user-event": "^14.6.14",
     "@types/express": "^5.0.6",
     "@types/file-saver": "^2.0.7",
     "@types/gapi.client.drive-v3": "^0.0.5",
